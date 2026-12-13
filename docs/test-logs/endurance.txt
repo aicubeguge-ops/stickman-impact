@@ -1,0 +1,12 @@
+
+> stickman-impact@1.0.0 test:endurance
+> node tests/endurance.mjs
+
+Chromium 156.0.8078.79 1280x720，自动画质，无限资源训练，实战 AI
+20s {"resolution":"1280×720","fps":59.19,"p95":16.8} JS heap after GC 3180 KiB
+40s {"resolution":"1280×720","fps":59.42,"p95":16.8} JS heap after GC 3369 KiB
+60s {"resolution":"1280×720","fps":59.36,"p95":16.8} JS heap after GC 3315 KiB
+80s {"resolution":"1280×720","fps":59.94,"p95":16.7} JS heap after GC 3426 KiB
+100s {"resolution":"1280×720","fps":59.88,"p95":16.8} JS heap after GC 3516 KiB
+120s {"resolution":"1280×720","fps":59.27,"p95":16.8} JS heap after GC 3532 KiB
+对战仍在运行，没有控制台或脚本错误

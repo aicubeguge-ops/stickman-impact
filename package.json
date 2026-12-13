@@ -1,0 +1,30 @@
+{
+  "name": "stickman-impact",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "tsx --test tests/*.test.ts",
+    "test:browser": "node tests/browser.mjs",
+    "test:engines": "node tests/engines.mjs",
+    "test:endurance": "node tests/endurance.mjs",
+    "format": "prettier --write src tests *.ts *.html *.json",
+    "test:layout": "node tests/layout.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@types/node": "^24.0.0",
+    "playwright": "^1.56.1",
+    "prettier": "^3.10.2",
+    "tsx": "^4.20.6",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.2"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

@@ -1,0 +1,7 @@
+
+> stickman-impact@1.0.0 test:layout
+> node tests/layout.mjs
+
+home 18 个尺寸
+character 18 个尺寸
+stage 18 个尺寸
