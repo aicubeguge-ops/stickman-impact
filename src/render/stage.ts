@@ -1,3 +1,4 @@
+import { stageImage } from '../core/assets'
 import { details } from './scenery'
 import { pt } from '../combat/skeleton'
 import { cfg } from '../core/store'
@@ -6,7 +7,7 @@ const images: HTMLImageElement[] = []
 export function art(index: number) {
   if (!images[index]) {
     const i = (images[index] = new Image())
-    i.src = './art/' + index + '.png'
+    i.src = stageImage(index)
   }
   return images[index]
 }

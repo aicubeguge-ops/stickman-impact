@@ -37,9 +37,12 @@ function logo() {
 }
 export function home() {
   const modes = (Object.keys(modeNames) as Mode[]).map((id) => [id, modeNames[id]])
+  const download = document.querySelector('meta[name=portable]')
+    ? `<a class="portable" href="./STICKMAN-IMPACT.html" download="STICKMAN-IMPACT.html" title="下载后双击文件即可离线玩"><span>${icon('down')}下载单文件版</span></a>`
+    : ''
   return `<section class="home">
  <div class="shade"></div>
- <div class="tools"><span id="speaker">${speaker()}</span>${tool('screen', '切换全屏 F')}${tool('settings', '游戏设置', 'gear')}</div>
+ <div class="tools">${download}<span id="speaker">${speaker()}</span>${tool('screen', '切换全屏 F')}${tool('settings', '游戏设置', 'gear')}</div>
  <div class="mast">${logo()}</div>
  <nav class="modes">
  ${[['quick', '快速开始'], ...modes].map(([id, title], i) => `<button data-do="${id}" class="option ${i === 0 ? 'selected' : ''}"><i></i>${icon(i === 0 ? 'play' : id)}<b>${title}</b><span class="chev">${icon('next')}</span></button>`).join('')}

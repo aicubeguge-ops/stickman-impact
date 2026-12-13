@@ -2,11 +2,15 @@
 
 一款在浏览器本地运行的 2D 火柴人格斗游戏。四名原创斗士，五张动态场地，支持键盘同屏双人和触屏单人。
 
+**[下载一键运行版 STICKMAN-IMPACT.html](https://github.com/aicubeguge-ops/stickman-impact/raw/refs/heads/main/portable/STICKMAN-IMPACT.html)** （约 16.8 MiB）
+
+登录有仓库访问权限的 GitHub 账号，下载后双击文件，用桌面浏览器打开，点 **快速开始** 即可游玩。游戏、五张场景图和字体已打包进一个文件，无需解压、安装 Node.js、启动服务器或联网。也可进入 [文件页](portable/STICKMAN-IMPACT.html) 点击 **Download raw file**。请保留 `.html` 后缀。
+
 ![主菜单与格斗演示](docs/screenshots/01-menu.jpg)
 
 ## 开始游戏
 
-1. 完整解压项目。想直接游玩，可用浏览器打开 `dist/index.html`。请保持 `dist` 内各文件的相对位置。
+1. 如果下载了完整工程，解压后可双击 `portable/STICKMAN-IMPACT.html`，也可以使用多文件版 `dist/index.html`。多文件版需保持 `dist` 内各文件的相对位置。
 2. 点击 **快速开始**，或进入 **训练模式**。选人时点击两侧的玩家标签切换编辑对象，点击角色头像换人，点击技能名称查看说明。选好场地后点击 **进入战斗**。
 3. 按住 D 接近，松开方向后连按三次 J。每一击打中时再按下一键。下蹲加 J 能挑空对手，命中后接 W、J、K。按 Esc 可暂停。
 4. 浏览器若限制本地脚本、字体或存储，请使用下方的本地服务器。首次鼠标、按键或触摸操作后才播放声音。
@@ -29,6 +33,12 @@ npm run preview
 ```
 
 构建先执行 TypeScript 类型检查，随后 Vite 生成完整的 `dist/`。预览默认使用 4173 端口。也可以只将 **dist 目录内的所有文件** 上传至任意静态网站，支持子目录路径。游戏逻辑、声音和资源不需要后台服务。安装依赖需要网络，游玩无需请求外部接口。ZIP 不含 node_modules。
+
+### 重新生成单文件版
+
+如需从源码更新单文件版，先安装项目依赖，再运行 `npm run build:portable`。输出文件为 `portable/STICKMAN-IMPACT.html`。该命令会独立构建游戏并内嵌图片、字体和字体许可，保留原有 `dist/`。只想玩游戏可以跳过这些步骤。
+
+开发者可运行 `npx playwright install firefox` 和 `npm run test:portable`，验证在空目录中只保留一个 HTML 文件并断网后能否开局。浏览器对本地文件的存档规则可能不同，移动文件、更换浏览器或清除站点数据后，原来的设置和战绩可能无法读取。
 
 ## 模式
 

@@ -1,3 +1,4 @@
+import { stageImage } from '../core/assets'
 import { cfg, palette } from '../core/store'
 import { type Session, modeNames } from '../core/session'
 import { heroes, stages, difficulty, moves } from '../data/balance'
@@ -56,7 +57,7 @@ export function stage(s: Session) {
   return `<section class="scene map">${title('选择场地', modeNames[s.mode] + '  /  02')}
  <div class="maptools">${tool('settings', '游戏设置', 'gear')}</div>
  <div class="place"><em>STAGE &nbsp; ${num(cfg.stage + 1)} &nbsp; / &nbsp; 05</em><b>${stages[cfg.stage][0]}</b><span>${stages[cfg.stage][1]}</span></div>
- <div class="maps">${stages.map(([name], i) => `<button class="${cfg.stage === i ? 'current' : ''}" data-do="map-${i}" style="background-image:url(./art/${i}.png)"><b>${name}</b></button>`).join('')}</div>
+ <div class="maps">${stages.map(([name], i) => `<button class="${cfg.stage === i ? 'current' : ''}" data-do="map-${i}" style="background-image:url(${stageImage(i)})"><b>${name}</b></button>`).join('')}</div>
  <div class="tray">${btn('random', '随机场地', '', 'dice')}<span class="note">${s.mode === 'train' ? '自由训练 · 无时间限制' : (s.campaign || cfg.rounds === 1 ? '单局制' : cfg.rounds === 3 ? '三局两胜' : '五局三胜') + '　/　' + (cfg.time ? cfg.time + ' 秒' : '无限时间')}</span>
  ${btn('start', '进入战斗', 'primary')}</div></section>`
 }

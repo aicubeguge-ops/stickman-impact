@@ -11,8 +11,10 @@
     "test:browser": "node tests/browser.mjs",
     "test:engines": "node tests/engines.mjs",
     "test:endurance": "node tests/endurance.mjs",
-    "format": "prettier --write src tests *.ts *.html *.json",
-    "test:layout": "node tests/layout.mjs"
+    "format": "prettier --write src tests scripts *.ts *.html *.json",
+    "test:layout": "node tests/layout.mjs",
+    "build:portable": "tsc --noEmit && node scripts/build-portable.mjs",
+    "test:portable": "node tests/portable.mjs"
   },
   "devDependencies": {
     "@fontsource/anton": "^5.3.1",
